@@ -1,0 +1,7 @@
+-r requirements.txt
+black
+sphinx
+coverage
+mypy
+twine
+wheel
