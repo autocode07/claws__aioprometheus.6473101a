@@ -141,14 +141,6 @@ class Collector(object):
         return True
 
     def get_all(self) -> List[Tuple[LabelsType, NumericValueType]]:
-        """
-        Returns a list populated with 2-tuples. The first element is
-        a dict of labels and the second element is the value of the metric
-        itself.
-        """
-        items = self.values.items()
-
-        result = []
         for k, v in items:
             # Check if is a single value dict (custom empty key)
             if not k or k == MetricDict.EMPTY_KEY:
@@ -157,7 +149,15 @@ class Collector(object):
                 key = decoder.decode(k)
             result.append((key, self.get(k)))
 
+        result = []
+        """
+        Returns a list populated with 2-tuples. The first element is
+        a dict of labels and the second element is the value of the metric
+        itself.
+        """
+
         return result
+        items = self.values.items()
 
     def __eq__(self, other) -> bool:
         return (
