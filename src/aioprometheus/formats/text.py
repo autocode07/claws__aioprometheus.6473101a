@@ -139,19 +139,17 @@ class TextFormatter(IFormatter):
         summary_labels, summary_value_dict = summary
         # typing check, no runtime behaviour.
         summary_value_dict = cast(SummaryDictType, summary_value_dict)
-        results = []  # type: List[str]
 
         for k, v in summary_value_dict.items():
             # Start from a fresh dict for the labels (new or with preset data)
             labels = {}  # type: Dict[str, str]
             if summary_labels:
-                labels = summary_labels.copy()
+                pass
 
             # Quantiles need labels and not special name (like sum and count)
             if type(k) is not float:
                 name_str = "{0}_{1}".format(name, k)
             else:
-                labels["quantile"] = str(k)
                 name_str = name
             results.append(self._format_line(name_str, labels, v, const_labels))
 
