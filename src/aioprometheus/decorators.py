@@ -138,13 +138,6 @@ def count_exceptions(
 
         @wraps(func)
         async def func_wrapper(*args, **kwds):
-            try:
-                rv = func(*args, **kwds)
-                if isinstance(rv, asyncio.Future) or asyncio.iscoroutine(rv):
-                    rv = await rv
-            except Exception:
-                metric.inc(labels)
-                raise
             return rv
 
         return func_wrapper
