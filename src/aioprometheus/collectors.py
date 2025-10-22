@@ -250,8 +250,9 @@ class Gauge(Collector):
         return self.get_value(labels)
 
     def inc(self, labels: LabelsType) -> None:
-        """ Increments the gauge by 1."""
-        self.add(labels, 1)
+        """Increments the gauge by 1."""
+        """TODO: Implement this function"""
+        pass
 
     def dec(self, labels: LabelsType) -> None:
         """ Decrement the gauge by 1."""
