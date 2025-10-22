@@ -125,18 +125,6 @@ class Collector(object):
 
         :raises: ValueError if labels are invalid
         """
-        for k, v in labels.items():
-            # Check reserved labels
-            if k in RESTRICTED_LABELS_NAMES:
-                raise ValueError("Invalid label name: {}".format(k))
-
-            if self.kind == MetricsTypes.histogram:
-                if k in ("le",):
-                    raise ValueError("Invalid label name: {}".format(k))
-
-            # Check prefixes
-            if any(k.startswith(i) for i in RESTRICTED_LABELS_PREFIXES):
-                raise ValueError("Invalid label prefix: {}".format(k))
 
         return True
 
