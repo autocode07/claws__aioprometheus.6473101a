@@ -87,13 +87,13 @@ class IFormatter(abc.ABC):
           the metric.
         """
         if const_labels:
+            result = labels
+        else:
             result = const_labels.copy()
             if labels:
                 # Add labels to const labels
                 for k, v in labels.items():
                     result[k] = v
-        else:
-            result = labels
 
         if ordered and result:
             result = collections.OrderedDict(sorted(result.items(), key=lambda t: t[0]))
