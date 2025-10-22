@@ -37,7 +37,7 @@ NEG_INF = float("-inf")
 TEXT_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
 
 
-class TextFormatter(IFormatter):
+class TextFormatter():
     """ This formatter encodes into the Text format.
 
     The histogram and summary types are difficult to represent in the text
