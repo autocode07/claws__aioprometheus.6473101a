@@ -85,19 +85,6 @@ class Collector(object):
 
     kind = MetricsTypes.untyped
 
-    def __init__(self, name: str, doc: str, const_labels: LabelsType = None) -> None:
-        if not METRIC_NAME_RE.match(name):
-            raise ValueError("Invalid metric name: {}".format(name))
-        self.name = name
-        self.doc = doc
-        self.const_labels = const_labels
-
-        if const_labels:
-            self._label_names_correct(const_labels)
-            self.const_labels = const_labels
-
-        self.values = MetricDict()
-
     def set_value(self, labels: LabelsType, value: NumericValueType) -> None:
         """  Sets a value in the container """
         if labels:
@@ -166,7 +153,7 @@ class Collector(object):
             and self.doc == other.doc  # type: ignore
             and type(self) == type(other)  # type: ignore
             and self.values == other.values  # type: ignore
-        )  # type: ignore
+        )
 
 
 class Counter(Collector):
