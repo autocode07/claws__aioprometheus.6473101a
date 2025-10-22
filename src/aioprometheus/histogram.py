@@ -56,6 +56,21 @@ class Histogram(object):
     observations.
     """
 
+    def observe(self, value: Union[float, int]) -> None:
+        """ Observe the given amount.
+
+        Observing a value into the histogram will cumulatively increment the
+        count of observations for the buckets that the observed values falls
+        within. It also adds the value to the sum of all observations.
+
+        :param value: A metric value to add to the histogram.
+        """
+        for upper_bound in self.buckets:
+            if value <= upper_bound:
+                self.buckets[upper_bound] += 1
+        self.sum += value
+        self.observations += 1
+
     def __init__(self, *buckets: BucketType) -> None:
         _buckets = [float(b) for b in buckets]
 
@@ -71,18 +86,3 @@ class Histogram(object):
         self.buckets = OrderedDict([(b, 0) for b in _buckets])  # type: Dict[float, int]
         self.observations = 0  # type: int
         self.sum = 0.0  # type: float
-
-    def observe(self, value: Union[float, int]) -> None:
-        """ Observe the given amount.
-
-        Observing a value into the histogram will cumulatively increment the
-        count of observations for the buckets that the observed values falls
-        within. It also adds the value to the sum of all observations.
-
-        :param value: A metric value to add to the histogram.
-        """
-        for upper_bound in self.buckets:
-            if value <= upper_bound:
-                self.buckets[upper_bound] += 1
-        self.sum += value
-        self.observations += 1
