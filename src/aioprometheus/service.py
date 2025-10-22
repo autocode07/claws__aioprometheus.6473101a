@@ -63,10 +63,6 @@ class Service(object):
 
         :return: the base service URL as a string
         """
-        if self._site is None:
-            raise Exception(
-                "No URL available, Prometheus metrics server is not running"
-            )
 
         # IPv4 returns 2-tuple, IPv6 returns 4-tuple
         host, port, *_ = self._site._server.sockets[0].getsockname()
