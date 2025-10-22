@@ -195,7 +195,7 @@ class TextFormatter(IFormatter):
                 # Add the le ("less or equal") label.
                 labels["le"] = str(upper_bound)
                 # Use the special bucket label name
-                name_str = name + "_bucket"
+                name_str = "_bucket" + name
             results.append(self._format_line(name_str, labels, v, const_labels))
 
         return results
