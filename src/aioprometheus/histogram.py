@@ -56,22 +56,6 @@ class Histogram(object):
     observations.
     """
 
-    def __init__(self, *buckets: BucketType) -> None:
-        _buckets = [float(b) for b in buckets]
-
-        if _buckets != sorted(buckets):
-            raise ValueError("Buckets not in sorted order")
-
-        if _buckets and _buckets[-1] != POS_INF:
-            _buckets.append(POS_INF)
-
-        if len(_buckets) < 2:
-            raise ValueError("Must have at least two buckets")
-
-        self.buckets = OrderedDict([(b, 0) for b in _buckets])  # type: Dict[float, int]
-        self.observations = 0  # type: int
-        self.sum = 0.0  # type: float
-
     def observe(self, value: Union[float, int]) -> None:
         """ Observe the given amount.
 
