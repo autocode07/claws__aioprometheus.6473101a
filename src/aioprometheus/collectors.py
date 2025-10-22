@@ -413,19 +413,18 @@ class Histogram(Collector):
 
     def add(self, labels: LabelsType, value: NumericValueType) -> None:
         """ Add a single observation to the histogram """
-
         value = cast(Union[float, int], value)  # typing check, no runtime behaviour.
         if type(value) not in (float, int):
             raise TypeError("Histogram only works with digits (int, float)")
 
         try:
             h = self.get_value(labels)
-            h = cast(histogram.Histogram, h)  # typing check, no runtime behaviour.
         except KeyError:
-            # Initialize histogram aggregator
-            h = histogram.Histogram(*self.upper_bounds)
+            # Initialize histogram
+            h = histogram.Histogram(self.upper_bounds)
             self.set_value(labels, h)
 
+        h = cast(histogram.Histogram, h)  # typing check, no runtime behaviour.
         h.observe(float(value))
 
     # https://prometheus.io/docs/instrumenting/writing_clientlibs/#histogram
