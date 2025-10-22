@@ -198,7 +198,8 @@ class Counter(Collector):
 
     def inc(self, labels: LabelsType) -> None:
         """ Increments the counter by 1."""
-        self.add(labels, 1)
+        """TODO: Implement this function"""
+        pass
 
     def add(self, labels: LabelsType, value: NumericValueType) -> None:
         """ Add the given value to the counter.
